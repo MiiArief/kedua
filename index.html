@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GIFTCARD 🎉</title>
+
+<link rel="icon" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<text y='0.9em' font-size='90'>🎁</text>
+</svg>">
+
+<style>
+/* ===== BASE ===== */
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:#eefaff;
+  transition:background .5s;
+  overflow-x:hidden;
+}
+
+/* ===== THEME BUTTON ===== */
+#theme-toggle{
+  position:fixed;
+  top:15px;
+  right:15px;
+  padding:8px 14px;
+  border-radius:10px;
+  border:2px solid orange;
+  background:#ffbf00;
+  color:#fff;
+  cursor:pointer;
+  z-index:300;
+}
+
+/* ===== THEMES (BACKGROUND ONLY) ===== */
+.pink-mode{background:#82a4fc;}
+.lightpink-mode{background:#81caff;}
+.hotpink-mode{background:#4e89ff;}
+.deeppink-mode{background:#1793ff;}
+.palevioletred-mode{background:#0083ee;}
+.fuchsia-mode{background:#3967ff;}
+.magenta-mode{background:#0026ff;}
+
+/* ===== LAYOUT ===== */
+.card-container{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:40px 16px;
+}
+
+.gift-wrapper{
+  max-width:420px;
+  width:100%;
+  position:relative;
+}
+
+/* ===== CARD ===== */
+.gift-card{
+  width:100%;
+  min-height:330px;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform .8s ease;
+  cursor:pointer;
+}
+
+.gift-card.flipped{
+  transform:rotateY(180deg);
+}
+
+/* ===== FRONT & BACK ===== */
+.card,
+.card-back{
+  position:absolute;
+  inset:0;
+  background:#fff;
+  border-radius:18px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  text-align:center;
+  backface-visibility:hidden;
+  box-shadow:0 8px 25px rgba(0,0,0,.15);
+
+  /* KUNCI WARNA TEKS (ANTI HILANG) */
+  color:#222;
+}
+
+.card-back{
+  transform:rotateY(180deg);
+}
+
+/* ===== TEXT ===== */
+.card h1{
+  font-size:clamp(22px,5vw,30px);
+  color:#ff6fae;
+}
+.card h2{
+  font-size:clamp(18px,4vw,24px);
+  color:#ff6fae;
+}
+.card p,
+.card-back p{
+  margin:0;
+  font-size:clamp(14px,3.5vw,16px);
+  color:#444;
+}
+
+/* ===== BUTTON ===== */
+.btn{
+  margin:10px 0;
+  padding:10px 22px;
+  background:#ffb700;
+  color:#fff;
+  border-radius:22px;
+  font-weight:600;
+  text-decoration:none;
+}
+.btn:hover{background:#ffd500;}
+
+/* ===== TOOLTIP ===== */
+.tooltip{
+  position:absolute;
+  bottom:110%;
+  left:50%;
+  transform:translateX(-50%);
+  background:#000;
+  color:#fff;
+  padding:8px 14px;
+  border-radius:10px;
+  font-size:13px;
+  opacity:0;
+  transition:.3s;
+}
+.gift-wrapper:hover .tooltip{opacity:1;}
+
+/* ===== IMAGE ===== */
+.gift-img{
+  width:clamp(70px,20vw,120px);
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+}
+
+/* ===== CONFETTI ===== */
+.confetti{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:100;
+}
+
+/* background confetti */
+.confetti-bg span{
+  position:absolute;
+  bottom:-40px;
+  font-size:22px;
+  opacity:.4;
+  animation:slow 12s linear infinite;
+}
+@keyframes slow{
+  to{transform:translateY(-120vh);}
+}
+
+/* burst confetti */
+.confetti-burst{opacity:0;}
+.confetti-burst.active{opacity:1;}
+.confetti-burst span{
+  position:absolute;
+  bottom:-40px;
+  font-size:30px;
+  animation:fast 5s linear infinite;
+}
+@keyframes fast{
+  0%{transform:translateY(0) scale(1);opacity:1;}
+  100%{transform:translateY(-120vh) scale(1.4);opacity:0;}
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:480px){
+  .gift-card{min-height:300px;}
+  .card,.card-back{padding:16px;}
+}
+</style>
+</head>
+
+<body>
+
+<button id="theme-toggle">Change Colour</button>
+
+<div class="card-container">
+  <div class="gift-wrapper">
+    <div class="tooltip">Klik buat kejutan 🎁</div>
+
+    <div class="gift-card" id="card">
+      <div class="card">
+        <h1>🎉 Happy Birthday!</h1>
+        <h2>Selamat Ulang Tahun Sela 🎂</h2>
+        <p><b>Barakallah fii umrik Bess</b></p>
+        <a href="#" class="btn" id="openBtn">Buka Ini Dong :)</a>
+        <p>Maaf telat banget yaa 🥺</p>
+      </div>
+
+      <div class="card-back">
+        <p>Kejutannya nih 🎁<br>Linknya aman kok buatan gw</p>
+    <a href="https://www.w3schools.com/html/html_images.asp" target="_blank">
+        <img src="gift.jpg" class="gift-img" alt="Gift"></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONFETTI BACKGROUND -->
+<div class="confetti confetti-bg">
+  <span style="left:10%">🎉</span>
+  <span style="left:30%">🎊</span>
+  <span style="left:50%">🎂</span>
+  <span style="left:70%">🎁</span>
+  <span style="left:90%">🎈</span>
+</div>
+
+<!-- CONFETTI BURST -->
+<div class="confetti confetti-burst" id="burst">
+  <span style="left:5%">🎉</span>
+  <span style="left:20%">🎊</span>
+  <span style="left:35%">🎂</span>
+  <span style="left:50%">🎁</span>
+  <span style="left:65%">🎈</span>
+  <span style="left:80%">🎉</span>
+</div>
+
+<audio id="pop" src="https://cdn.pixabay.com/audio/2022/03/15/audio_5b6f3d7b6b.mp3"></audio>
+
+<script>
+const card = document.getElementById('card');
+const btn = document.getElementById('openBtn');
+const burst = document.getElementById('burst');
+const pop = document.getElementById('pop');
+const toggle = document.getElementById('theme-toggle');
+
+const themes = [
+  "pink-mode","lightpink-mode","hotpink-mode",
+  "deeppink-mode","palevioletred-mode",
+  "fuchsia-mode","magenta-mode"
+];
+let i = 0;
+
+function flip(){
+  card.classList.toggle('flipped');
+  burst.classList.add('active');
+  pop.currentTime = 0;
+  pop.play();
+  setTimeout(()=>burst.classList.remove('active'),2000);
+}
+
+card.addEventListener('click', flip);
+btn.addEventListener('click', e=>{
+  e.preventDefault();
+  e.stopPropagation();
+  flip();
+});
+
+toggle.addEventListener('click', ()=>{
+  themes.forEach(t=>document.body.classList.remove(t));
+  document.body.classList.add(themes[i]);
+  i = (i+1) % themes.length;
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,195 @@
+/* ===== BASE ===== */
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:#eefaff;
+  transition:background .5s;
+  overflow-x:hidden;
+}
+
+/* ===== THEME BUTTON ===== */
+#theme-toggle{
+  position:fixed;
+  top:15px;
+  right:15px;
+  padding:8px 14px;
+  border-radius:10px;
+  border:2px solid orange;
+  background:#ffbf00;
+  color:#fff;
+  cursor:pointer;
+  z-index:300;
+}
+
+/* ===== THEMES (BACKGROUND ONLY) ===== */
+.pink-mode{background:#82a4fc;}
+.lightpink-mode{background:#81caff;}
+.hotpink-mode{background:#4e89ff;}
+.deeppink-mode{background:#1793ff;}
+.palevioletred-mode{background:#0083ee;}
+.fuchsia-mode{background:#3967ff;}
+.magenta-mode{background:#0026ff;}
+
+/* ===== CONTAINER ===== */
+.card-container{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:40px 16px;
+}
+
+/* ===== WRAPPER ===== */
+.gift-wrapper{
+  max-width:420px;
+  width:100%;
+  position:relative;
+}
+
+/* ===== CARD ===== */
+.gift-card{
+  width:100%;
+  min-height:330px;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform .8s ease;
+  cursor:pointer;
+}
+
+.gift-card.flipped{
+  transform:rotateY(180deg);
+}
+
+/* ===== FRONT & BACK ===== */
+.card,
+.card-back{
+  position:absolute;
+  inset:0;
+  background:#fff;
+  border-radius:18px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  text-align:center;
+  backface-visibility:hidden;
+  box-shadow:0 8px 25px rgba(0,0,0,.15);
+  color:#222;
+}
+
+.card-back{
+  transform:rotateY(180deg);
+}
+
+/* ===== TEXT ===== */
+.card h1,
+.card h2{
+  color:#ff6fae;
+  font-size:clamp(20px,5vw,30px);
+}
+
+.card p,
+.card-back p{
+  margin:0;
+  font-size:clamp(14px,3.5vw,16px);
+  color:#444;
+}
+
+/* ===== BUTTON ===== */
+.btn{
+  margin:10px 0;
+  padding:10px 22px;
+  background:#ffb700;
+  color:#fff;
+  border-radius:22px;
+  font-weight:600;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.btn:hover{
+  background:#ffd500;
+}
+
+/* ===== TOOLTIP ===== */
+.tooltip{
+  position:absolute;
+  bottom:110%;
+  left:50%;
+  transform:translateX(-50%);
+  background:#000;
+  color:#fff;
+  padding:8px 14px;
+  border-radius:10px;
+  font-size:13px;
+  opacity:0;
+  transition:.3s;
+}
+
+.gift-wrapper:hover .tooltip{
+  opacity:1;
+}
+
+/* ===== IMAGE ===== */
+.gift-img{
+  width:clamp(70px,20vw,120px);
+  animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+}
+
+/* ===== CONFETTI ===== */
+.confetti{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:100;
+}
+
+.confetti-bg span{
+  position:absolute;
+  bottom:-40px;
+  font-size:22px;
+  opacity:.4;
+  animation:slow 12s linear infinite;
+}
+
+@keyframes slow{
+  to{transform:translateY(-120vh);}
+}
+
+.confetti-burst{
+  opacity:0;
+}
+
+.confetti-burst.active{
+  opacity:1;
+}
+
+.confetti-burst span{
+  position:absolute;
+  bottom:-40px;
+  font-size:30px;
+  animation:fast 5s linear infinite;
+}
+
+@keyframes fast{
+  to{transform:translateY(-120vh) scale(1.4);opacity:0;}
+}
+
+/* ===== HARD TEXT LOCK (ANTI HILANG) ===== */
+.card *, .card-back *{
+  color:inherit !important;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:480px){
+  .gift-card{min-height:300px;}
+  .card,.card-back{padding:16px;}
+}
